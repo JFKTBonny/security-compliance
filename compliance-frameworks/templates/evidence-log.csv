@@ -1,0 +1,2 @@
+ID,Control,Evidence,Source system,Period covered,Collected on,Collected by,Location,Reviewed by,Result
+EXAMPLE-EV-01,C-02,Kyverno policy report export,Production cluster,YYYY-MM-DD to YYYY-MM-DD,YYYY-MM-DD,Platform engineer,Link to restricted storage,Compliance lead,Effective

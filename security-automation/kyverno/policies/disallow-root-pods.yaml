@@ -1,0 +1,29 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-root-pods
+spec:
+  validationActions:
+  - Deny  # Blocks deployment if policy fails
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      operations: ["CREATE", "UPDATE"]
+      resources: ["pods"]
+  variables:
+  - name: allContainers
+    expression: >-
+      object.spec.containers +
+      object.spec.?initContainers.orValue([]) +
+      object.spec.?ephemeralContainers.orValue([])
+  validations:
+  - message: "Running as root is not allowed. Set runAsNonRoot: true"
+    expression: "object.spec.?securityContext.?runAsNonRoot.orValue(false) == true"
+  - message: "Containers must not override runAsNonRoot with false"
+    expression: >-
+      variables.allContainers.all(c,
+      c.?securityContext.?runAsNonRoot.orValue(true) == true)

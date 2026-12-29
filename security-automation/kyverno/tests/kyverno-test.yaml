@@ -1,0 +1,45 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: pod-security
+policies:
+- ../policies/disallow-privileged-containers.yaml
+- ../policies/disallow-root-pods.yaml
+resources:
+- resources.yaml
+results:
+- policy: disallow-privileged-containers
+  isValidatingPolicy: true
+  kind: Pod
+  resources:
+  - pod-secure
+  - pod-settings-missing
+  - pod-root-override
+  result: pass
+- policy: disallow-privileged-containers
+  isValidatingPolicy: true
+  kind: Pod
+  resources:
+  - pod-privileged
+  - pod-privileged-init
+  result: fail
+- policy: disallow-root-pods
+  isValidatingPolicy: true
+  kind: Pod
+  resources:
+  - pod-secure
+  - pod-privileged
+  result: pass
+- policy: disallow-root-pods
+  isValidatingPolicy: true
+  kind: Pod
+  resources:
+  - pod-settings-missing
+  - pod-root-override
+  result: fail
+- policy: disallow-root-pods
+  isValidatingPolicy: true
+  kind: Deployment
+  resources:
+  - deployment-root
+  result: fail

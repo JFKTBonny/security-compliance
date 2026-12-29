@@ -1,0 +1,15 @@
+# Terraform: state and plans can contain secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+plan.json
+*.tfvars
+
+# Local reports
+sbom.json
+kube-bench-report.txt
+
+# Signing keys
+cosign.key

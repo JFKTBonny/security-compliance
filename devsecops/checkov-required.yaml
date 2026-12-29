@@ -1,0 +1,17 @@
+# Checkov checks that must pass before a change can merge.
+# Kept under a non-default name so that Checkov does not load it automatically.
+compact: true
+quiet: true
+framework:
+- terraform
+- github_actions
+check:
+- CKV_AWS_24    # No SSH from the internet
+- CKV_AWS_25    # No RDP from the internet
+- CKV_AWS_53    # S3: block public ACLs
+- CKV_AWS_54    # S3: block public policies
+- CKV_AWS_55    # S3: ignore public ACLs
+- CKV_AWS_56    # S3: restrict public buckets
+- CKV2_AWS_6    # S3: bucket has a public access block
+- CKV_GHA_*     # GitHub Actions workflow checks
+- CKV2_GHA_*

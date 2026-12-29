@@ -1,0 +1,2 @@
+ID,Requirement or control,System,Reason,Risk,Compensating control,Requested by,Approved by,Approved on,Expires on,Status
+EXAMPLE-E-01,C-01,Legacy reporting service,Vendor image only runs as root,Greater impact if the container is compromised,Dedicated node and restricted network access,Service owner,Security lead,YYYY-MM-DD,YYYY-MM-DD,Active

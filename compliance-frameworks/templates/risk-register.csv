@@ -1,0 +1,3 @@
+ID,Risk,Asset,Likelihood (1-5),Impact (1-5),Score,Treatment,Controls,Residual likelihood (1-5),Residual impact (1-5),Residual score,Owner,Next review,Status
+EXAMPLE-R-01,A compromised container takes over its host,Production cluster,3,5,15,Mitigate,C-01; C-02,1,5,5,Platform team lead,YYYY-MM-DD,Open
+EXAMPLE-R-02,Customer files are exposed through a public bucket,Object storage,3,5,15,Mitigate,C-03,1,5,5,Cloud team lead,YYYY-MM-DD,Open
